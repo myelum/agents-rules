@@ -1,0 +1,276 @@
+{
+  "roles": {
+    "scout": {
+      "edits": false,
+      "pool": [
+        {
+          "vendor": "claude",
+          "model": "haiku",
+          "effort": "medium",
+          "note": "fast read-only lookup"
+        }
+      ],
+      "about": "read-only codebase lookup returning exact files, symbols and line ranges",
+      "job": "Read-only lookup: exact files, symbols, lines",
+      "efforts": [
+        "medium",
+        "high"
+      ]
+    },
+    "researcher": {
+      "edits": false,
+      "pool": [
+        {
+          "vendor": "claude",
+          "model": "sonnet",
+          "effort": "low",
+          "note": "Sonnet low until v1 of all apps"
+        }
+      ],
+      "about": "read primary external docs, changelogs and repos; answer with links",
+      "job": "Outside docs, repos and changelogs with links; never edits",
+      "efforts": [
+        "low",
+        "medium"
+      ]
+    },
+    "architect": {
+      "edits": true,
+      "pool": [
+        {
+          "vendor": "claude",
+          "model": "opus",
+          "effort": "high",
+          "note": "specs, plans, decisions, rule audits"
+        }
+      ],
+      "about": "feature specs, vertical-slice plans, decisions, security/final reviews and rule audits; never product code",
+      "job": "Specs, plans, decisions, final reviews and rule audits",
+      "efforts": [
+        "medium",
+        "high"
+      ]
+    },
+    "api-builder": {
+      "edits": true,
+      "pool": [
+        {
+          "vendor": "claude",
+          "model": "opus",
+          "effort": "medium",
+          "note": "default backend/systems/infra/patch worker; use high for data-safety or hard atoms"
+        },
+        {
+          "vendor": "codex",
+          "model": "gpt-6.1-sol",
+          "effort": "medium",
+          "note": "codex backend option"
+        },
+        {
+          "vendor": "codex",
+          "model": "gpt-6.1-sol",
+          "effort": "xhigh",
+          "note": "codex hard backend option"
+        },
+        {
+          "vendor": "codex",
+          "model": "gpt-6.1-terra",
+          "effort": "high",
+          "note": "DeepSeek peak-hours stand-in"
+        }
+      ],
+      "about": "implement backend, systems, data-safety, infra config or exact patch changes in a worktree, proven by tests or validators",
+      "job": "Backend, systems, data-safety, infra or exact-patch slice in own worktree",
+      "efforts": [
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    },
+    "ui-builder": {
+      "edits": true,
+      "pool": [
+        {
+          "vendor": "claude",
+          "model": "opus",
+          "effort": "medium",
+          "note": "frontend and GPUI view worker; use high for complex focus/layout/interaction"
+        }
+      ],
+      "about": "implement frontend or GPUI UI changes in a worktree and verify visually and interactively",
+      "job": "Frontend or GPUI UI slice, verified visually and interactively",
+      "efforts": [
+        "medium",
+        "high"
+      ]
+    },
+    "designer": {
+      "edits": false,
+      "pool": [
+        {
+          "vendor": "claude",
+          "model": "opus",
+          "effort": "medium",
+          "note": "one finished screen prototype; picker only when asked"
+        }
+      ],
+      "about": "deliver one finished HTML screen prototype using project theme tokens; never edits the app",
+      "job": "One finished screen prototype (picker only when asked); never edits the app",
+      "efforts": [
+        "medium",
+        "high"
+      ]
+    },
+    "checker": {
+      "edits": false,
+      "editNote": "test only",
+      "pool": [
+        {
+          "vendor": "claude",
+          "model": "opus",
+          "effort": "medium",
+          "note": "bug reproduction and failing red test"
+        },
+        {
+          "vendor": "codex",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "note": "codex checker option"
+        }
+      ],
+      "about": "reproduce a bug or slowness, prove root cause and write a failing test; never fixes",
+      "job": "Reproduce, prove root cause, write failing test; never fixes",
+      "efforts": [
+        "medium",
+        "high"
+      ]
+    },
+    "reviewer": {
+      "edits": false,
+      "pool": [
+        {
+          "vendor": "claude",
+          "model": "opus",
+          "effort": "medium",
+          "note": "independent diff/plan review; use high for parts, data-safety or security"
+        },
+        {
+          "vendor": "codex",
+          "model": "gpt-6.1-sol",
+          "effort": "high",
+          "note": "cross-model review for data-safety and security diffs",
+          "when": "cross"
+        },
+        {
+          "vendor": "codex",
+          "model": "gpt-6.1-terra",
+          "effort": "xhigh",
+          "note": "pre-build plan check",
+          "when": "plan"
+        },
+        {
+          "vendor": "codex",
+          "model": "gpt-6.2-sol",
+          "effort": "xhigh",
+          "note": "cross-model high review"
+        }
+      ],
+      "about": "independent read-only review of a diff, part, security/data-safety change or plan; one verdict",
+      "job": "Independent diff, part, security or plan review; one verdict",
+      "efforts": [
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    },
+    "tester": {
+      "edits": false,
+      "pool": [
+        {
+          "vendor": "claude",
+          "model": "sonnet",
+          "effort": "low",
+          "note": "Sonnet low until v1 of all apps"
+        },
+        {
+          "vendor": "claude",
+          "model": "haiku",
+          "effort": "xhigh",
+          "note": "short single-step QA checks"
+        },
+        {
+          "vendor": "codex",
+          "model": "gpt-6-luna",
+          "effort": "high",
+          "note": "alternative QA tester option"
+        }
+      ],
+      "about": "test desktop or web apps via keyboard, screenshots, and memory samples; never edits code",
+      "job": "Test desktop/web apps in an isolated sandbox and report bugs with steps",
+      "efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ]
+    },
+    "documenter": {
+      "edits": true,
+      "pool": [
+        {
+          "vendor": "claude",
+          "model": "opus",
+          "effort": "medium",
+          "note": "human docs, release notes and feature Code maps"
+        },
+        {
+          "vendor": "claude",
+          "model": "haiku",
+          "effort": "high",
+          "note": "fast doc updates"
+        }
+      ],
+      "about": "write plain-language release notes, changelogs, roadmaps and docs/features specs with Code maps",
+      "job": "Release notes, changelog, roadmap and feature docs with Code maps",
+      "efforts": [
+        "medium",
+        "high"
+      ]
+    },
+    "deployer": {
+      "edits": false,
+      "pool": [
+        {
+          "vendor": "claude",
+          "model": "haiku",
+          "effort": "medium",
+          "note": "run decided deploy/release script, prove live, report rollback"
+        }
+      ],
+      "about": "run an approved deploy or release script, prove the new version is live and report rollback",
+      "job": "Run decided deploy/release script, prove live, report rollback",
+      "efforts": [
+        "medium",
+        "high"
+      ]
+    }
+  },
+  "aliases": {
+    "patcher": "api-builder",
+    "senior": "api-builder",
+    "infra-builder": "api-builder",
+    "reviewer-senior": "reviewer",
+    "reviewer-cross": "reviewer",
+    "improver": "architect"
+  },
+  "claude": {
+    "haiku": "claude-haiku-5-5",
+    "sonnet": "claude-sonnet-5-5",
+    "opus": "claude-opus-5-5"
+  },
+  "ports": {
+    "base": 41000,
+    "span": 20
+  },
+  "worktreeRoot": "~/.worktrees"
+}

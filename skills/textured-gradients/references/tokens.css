@@ -1,0 +1,25 @@
+/* Textured Gradients (20 Verified Specimens) */
+
+:root {
+  /* 20 Verified Damir Sokolovsky Gradient Ramps */
+  --gradient-indigo-hour: linear-gradient(180deg, #23284F 0%, #403D6E 25%, #826897 50%, #DBA29E 75%, #F4C99E 100%);
+  --gradient-cedar-smoke: linear-gradient(180deg, #1E1A17 0%, #3A312A 25%, #685B50 50%, #A09487 75%, #CFC6BA 100%);
+  --gradient-moon-haze: linear-gradient(180deg, #3A404E 0%, #A19D98 25%, #E2D8C7 50%, #747883 75%, #232836 100%);
+  --gradient-kyoto-dusk: linear-gradient(180deg, #0A1633 0%, #1E3D6E 25%, #8294A8 50%, #EBAE7E 75%, #E66C27 100%);
+  --gradient-harbor-dawn: linear-gradient(180deg, #0F1A30 0%, #263953 25%, #62687C 50%, #B28887 75%, #D9AB9E 100%);
+  --gradient-moss-light: linear-gradient(180deg, #DFE3D3 0%, #A6B79C 25%, #5D765D 50%, #223225 75%, #090D0A 100%);
+  --gradient-yuzu-grove: linear-gradient(180deg, #F3EFD2 0%, #E9DEA1 25%, #CFC770 50%, #99A454 75%, #5B6E3B 100%);
+  --gradient-aurora-field: linear-gradient(180deg, #8AAEDB 0%, #9BC79F 25%, #487F48 50%, #0F271A 75%, #050807 100%);
+  --gradient-sage-horizon: linear-gradient(180deg, #0E1A31 0%, #2B4872 25%, #7C9FC4 50%, #9DBB87 75%, #6F9658 100%);
+  --gradient-kelp-forest: linear-gradient(180deg, #08130F 0%, #15332F 25%, #51664D 50%, #A5A36E 75%, #E3D7A4 100%);
+  --gradient-low-tide: linear-gradient(180deg, #C9D5C7 0%, #86B1AC 25%, #3E767E 50%, #173C4A 75%, #0A1A24 100%);
+  --gradient-fuji-morning: linear-gradient(180deg, #F4EAE2 0%, #ECC8B8 25%, #C0B7BE 50%, #7989A7 75%, #3E507B 100%);
+  --gradient-snow-country: linear-gradient(180deg, #D6DADF 0%, #C7CDD4 25%, #9BA2AC 50%, #59606B 75%, #252A32 100%);
+  --gradient-lantern-dusk: linear-gradient(180deg, #28344F 0%, #65637A 25%, #C1AD9A 50%, #BDA6A3 75%, #8E939E 100%);
+  --gradient-tottori-dunes: linear-gradient(180deg, #1A2B4A 0%, #476285 25%, #B2B4AF 50%, #CCA371 75%, #A9733F 100%);
+  --gradient-autumn-ridge: linear-gradient(180deg, #24160F 0%, #5D2E1C 25%, #A45631 50%, #D38D5C 75%, #EAC18C 100%);
+  --gradient-persimmon-haze: linear-gradient(180deg, #C4CCD3 0%, #D3BEB8 25%, #E0A68F 50%, #E28058 75%, #D45530 100%);
+  --gradient-plum-ember: linear-gradient(180deg, #2A0E16 0%, #8F302B 25%, #BC866C 50%, #8CBBC4 75%, #D8D3DC 100%);
+  --gradient-shrine-gate: linear-gradient(180deg, #10121E 0%, #2D1827 25%, #7C2D32 50%, #C57B71 75%, #E2D3CE 100%);
+  --gradient-red-horizon: linear-gradient(180deg, #0C0B0C 0%, #7A2621 25%, #D7585E 50%, #EEB0BD 75%, #C2C6CD 100%);
+}

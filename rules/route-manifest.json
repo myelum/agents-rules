@@ -1,0 +1,263 @@
+{
+  "layer0": {
+    "bytes": 739,
+    "file": "AGENTS.md",
+    "tokens": 186
+  },
+  "playbooks": [
+    {
+      "file": "playbooks/api-contract.md",
+      "id": "api-contract",
+      "layer": "L2",
+      "summary": "Companion to `rules/code-invariants.md`. Use when designing new services, HTTP/IPC APIs, or feature-folder structures.",
+      "title": "Playbook: API Contract & Component Layering (`api-contract`)",
+      "tokens": 525
+    },
+    {
+      "file": "playbooks/benchmark-checklist.md",
+      "id": "benchmark-checklist",
+      "layer": "L2",
+      "summary": "Run all 7 gates before reporting any speedup, throughput number, latency claim, or regression.",
+      "title": "Playbook: Benchmark Checklist (`benchmark-checklist`)",
+      "tokens": 445
+    },
+    {
+      "file": "playbooks/cli-contract.md",
+      "id": "cli-contract",
+      "layer": "L2",
+      "summary": "Design and audit checklist for agent-facing and human-facing CLIs (default: single Rust binary).",
+      "title": "Playbook: Agent CLI Contract (`cli-contract`)",
+      "tokens": 467
+    },
+    {
+      "file": "playbooks/crash-test-and-qa.md",
+      "id": "crash-test-and-qa",
+      "layer": "L2",
+      "summary": "Companion to `rules/code-invariants.md`. Use for data-safety slices, concurrent code, parsers, and Windows VM / pre-release tester passes.",
+      "title": "Playbook: Crash Testing, Fault Injection & Real-App QA (`crash-test-and-qa`)",
+      "tokens": 853
+    },
+    {
+      "file": "playbooks/dedupe-review.md",
+      "id": "dedupe-review",
+      "layer": "L2",
+      "summary": "Pre-merge wheel-reinvention check before finalizing new helpers, parsers, retry loops, filesystem ops, or CLI/UI utilities.",
+      "title": "Playbook: Deduplication Review (`dedupe-review`)",
+      "tokens": 422
+    },
+    {
+      "file": "playbooks/deepseek-briefs.md",
+      "id": "deepseek-briefs",
+      "layer": "L2",
+      "summary": "How to cut and write an atom that DeepSeek (in Pi) builds reliably. Follow for every plan row routed to DS and every dispatch brief.",
+      "title": "Playbook: DeepSeek Briefs (`deepseek-briefs`)",
+      "tokens": 915
+    },
+    {
+      "file": "playbooks/no-prose.md",
+      "id": "no-prose",
+      "layer": "L2",
+      "summary": "Use when auditing `AGENTS.md`, `CLAUDE.md`, rules files, or system prompts to cut context bloat and enforce rules mechanically.",
+      "title": "Playbook: No Prose (`no-prose`)",
+      "tokens": 575
+    },
+    {
+      "file": "playbooks/reframe.md",
+      "id": "reframe",
+      "layer": "L2",
+      "summary": "Use on demand to teach expert domain vocabulary grounded in the operator's real code/files and rewrite their problem statement.",
+      "title": "Playbook: Reframe (`reframe`)",
+      "tokens": 363
+    },
+    {
+      "file": "playbooks/silent-failures.md",
+      "id": "silent-failures",
+      "layer": "L2",
+      "summary": "Use when reviewing diffs for swallowed errors, overly broad catches, unjustified fallbacks, or misleading failure telemetry.",
+      "title": "Playbook: Silent Failures (`silent-failures`)",
+      "tokens": 458
+    },
+    {
+      "file": "playbooks/threat-model.md",
+      "id": "threat-model",
+      "layer": "L2",
+      "summary": "Use when designing security-sensitive boundaries or verifying that a reported vulnerability is genuinely remediated.",
+      "title": "Playbook: Threat Model & Fix Verification (`threat-model`)",
+      "tokens": 459
+    },
+    {
+      "file": "playbooks/wide-scan.md",
+      "id": "wide-scan",
+      "layer": "L2",
+      "summary": "Offload whole-repo orientation, cross-crate dependency/call-graph tracing, giant-log synthesis (`>2K` lines), and free second-opinion audits to **`savant-scan`** (`opencode-go/subq-savant-1.4-free`, 4.2M context, `$0.00`, strictly read-only).",
+      "title": "Playbook: Wide-Context Read-Only Scan (`wide-scan`)",
+      "tokens": 749
+    }
+  ],
+  "rules": [
+    {
+      "description": "Non-trivial code (>20L): size gates, data safety, layers, gates.",
+      "file": "rules/code-invariants.md",
+      "globs": [],
+      "harnesses": [
+        "agy",
+        "claude"
+      ],
+      "id": "code-invariants",
+      "layer": "L1A",
+      "maxTokens": 550,
+      "tokens": 537,
+      "trigger": "model_decision"
+    },
+    {
+      "description": "ONLY top-level orchestrators: workers, plans, routing, merges, handoffs.",
+      "file": "rules/orchestrator.md",
+      "globs": [],
+      "harnesses": [
+        "agy",
+        "claude"
+      ],
+      "id": "orchestrator",
+      "layer": "L1A",
+      "maxTokens": 750,
+      "tokens": 652,
+      "trigger": "model_decision"
+    },
+    {
+      "description": "Python uv-only tooling, ruff/pyright strict, frozen slots, concurrency.",
+      "file": "rules/python.md",
+      "globs": [
+        "**/*.py",
+        "**/pyproject.toml"
+      ],
+      "harnesses": [
+        "agy",
+        "claude"
+      ],
+      "id": "python",
+      "layer": "L1B",
+      "maxTokens": 320,
+      "tokens": 317,
+      "trigger": "glob"
+    },
+    {
+      "description": "Rust, Cargo, xtask, GPUI, and Tauri deltas.",
+      "file": "rules/rust.md",
+      "globs": [
+        "**/*.rs",
+        "**/Cargo.toml"
+      ],
+      "harnesses": [
+        "agy",
+        "claude"
+      ],
+      "id": "rust",
+      "layer": "L1B",
+      "maxTokens": 480,
+      "tokens": 446,
+      "trigger": "glob"
+    },
+    {
+      "description": "Outside input, auth, secrets, uploads, SSRF, .engram/no-egress, deps.",
+      "file": "rules/security.md",
+      "globs": [],
+      "harnesses": [
+        "agy",
+        "claude"
+      ],
+      "id": "security",
+      "layer": "L1A",
+      "maxTokens": 450,
+      "tokens": 439,
+      "trigger": "model_decision"
+    },
+    {
+      "description": "Bash safety traps, global EXIT tmp, flock, set -e gotchas, shellcheck.",
+      "file": "rules/shell.md",
+      "globs": [
+        "**/*.sh",
+        "**/*.bash"
+      ],
+      "harnesses": [
+        "agy",
+        "claude"
+      ],
+      "id": "shell",
+      "layer": "L1B",
+      "maxTokens": 200,
+      "tokens": 196,
+      "trigger": "glob"
+    },
+    {
+      "description": "SQLite WAL/SidecarKeeper, STRICT, BEGIN IMMEDIATE, and Postgres migrations.",
+      "file": "rules/sql.md",
+      "globs": [
+        "**/*.sql"
+      ],
+      "harnesses": [
+        "agy",
+        "claude"
+      ],
+      "id": "sql",
+      "layer": "L1B",
+      "maxTokens": 320,
+      "tokens": 309,
+      "trigger": "glob"
+    },
+    {
+      "description": "Svelte 5 runes, SvelteKit 2 server/auth traps, and adapter-bun.",
+      "file": "rules/svelte.md",
+      "globs": [
+        "**/*.svelte",
+        "**/*.svelte.ts"
+      ],
+      "harnesses": [
+        "agy",
+        "claude"
+      ],
+      "id": "svelte",
+      "layer": "L1B",
+      "maxTokens": 430,
+      "tokens": 424,
+      "trigger": "glob"
+    },
+    {
+      "description": "TypeScript 6/7, React 19, Next.js, and Bun deltas.",
+      "file": "rules/typescript.md",
+      "globs": [
+        "**/*.ts",
+        "**/*.tsx",
+        "**/tsconfig.json"
+      ],
+      "harnesses": [
+        "agy",
+        "claude"
+      ],
+      "id": "typescript",
+      "layer": "L1B",
+      "maxTokens": 350,
+      "tokens": 341,
+      "trigger": "glob"
+    },
+    {
+      "description": "HTML/CSS, OKLCH tokens, WCAG 2.2 AA, keyboard/focus, motion, taste.",
+      "file": "rules/web-ui.md",
+      "globs": [
+        "**/*.css",
+        "**/*.html",
+        "**/*.svelte",
+        "**/*.tsx"
+      ],
+      "harnesses": [
+        "agy",
+        "claude"
+      ],
+      "id": "web-ui",
+      "layer": "L1B",
+      "maxTokens": 550,
+      "tokens": 532,
+      "trigger": "glob"
+    }
+  ],
+  "schemaVersion": 1
+}

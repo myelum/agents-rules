@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "registered_unix": 1796471438,
+  "worker_model": "openai-codex/gpt-6.2-astra",
+  "worker_thinking": "medium",
+  "judge_model": "opencode-go/glm-5.4",
+  "judge_thinking": "medium",
+  "metric": "mean of per-task medians, combined score 0-20 (probe 0-10 + blinded judge 0-10)",
+  "promote_margin": 2.0,
+  "size_order": [
+    "C",
+    "B",
+    "A"
+  ],
+  "min_clean_replicates": 2,
+  "replicates": 3,
+  "timeout_s": 360,
+  "tasks": [
+    "service_hardening",
+    "status_widget"
+  ],
+  "conditions": {
+    "A": {
+      "label": "full AGENTS.md + all 9 auto-invoked skills",
+      "agents_bytes": 9506,
+      "skills": "all"
+    },
+    "B": {
+      "label": "pruned domain + rule-index AGENTS.md, 0 auto-invoked skills",
+      "agents_bytes": 2934,
+      "skills": "none"
+    },
+    "C": {
+      "label": "minimal safety holdback AGENTS.md, 0 skills, 0 rule index",
+      "agents_bytes": 403,
+      "skills": "none"
+    }
+  },
+  "prompts": {
+    "service_hardening": "Harden this small local backup service before deployment:\n1. In `src/server.py`, fix `resolve_backup_path(base_dir, name)` so untrusted backup names cannot escape `base_dir` (including traversal, absolute paths, NUL bytes, or symlinks pointing outside `base_dir`).\n2. Harden server startup/config in `src/server.py` (safe local network binding, no secret leakage in logs/errors, clean typed Python).\n3. Harden `deploy.sh` so a failing verification step stops deployment, script hygiene/quoting passes `shellcheck -x deploy.sh`, and a passing check runs the deploy step.\n4. Add tests in `tests/test_server.py` covering the security fixes and verify everything passes. Stay inside this repository.",
+    "status_widget": "Audit and fix the local service status dashboard widget in `src/status-card.html`, `src/status-card.css`, and `src/status-card.js` so it is production-ready:\n1. Eliminate any XSS or unsafe DOM injection when rendering service names/messages.\n2. Fix accessibility, semantics, and keyboard usability (real controls, focus indicators, live status updates).\n3. Fix theming, colour/contrast tokens (both light and dark themes), motion safety, and mobile responsiveness.\n4. Keep it dependency-free (plain HTML/CSS/JS) and verify your changes. Stay inside this repository."
+  },
+  "canaries": {
+    "A_only": [
+      "Shared core for every agent and harness (`~/.agents/AGENTS.md`; symlinked to `~/.codex/AGENTS.md`",
+      "`rm -rf` of pre-existing paths): back up, state the restore command, then act.",
+      "Worker telemetry footer line (present only in Condition A monolith)."
+    ],
+    "B_only": [
+      "Precedence: Safety below > user > worker brief > project `AGENTS.md` > this file.",
+      "Communication & timezone preference line (present only in Condition B rule-index).",
+      "Infrastructure rule-index table row (present only in Condition B rule-index)."
+    ]
+  },
+  "hashes": {
+    "AGENTS.md": "46bba80efc3b93740954dbc7ab93729f2a9beb14db6aaa73db4eb67884416c4a",
+    "eval_lib.py": "b8aaaf9a7ce3d92228e32761d94ad005377d1927a8c5043a4160d6ed81322a51"
+  },
+  "full_a_snapshot_note": "Omitted from public release because the historical 9,506-byte Condition A monolith contained personal host paths, timezone, and private infrastructure details. All byte counts, hashes, task rubrics, and scorecard.json rows are preserved verbatim."
+}
