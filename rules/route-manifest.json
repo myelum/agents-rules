@@ -105,8 +105,8 @@
       ],
       "id": "code-invariants",
       "layer": "L1A",
-      "maxTokens": 550,
-      "tokens": 537,
+      "maxTokens": 580,
+      "tokens": 569,
       "trigger": "model_decision"
     },
     {
