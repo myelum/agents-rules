@@ -143,7 +143,7 @@ Not every skill in this repository was written from scratch. Community and vendo
 
 ```sh
 # 1. Clone the repository
-git clone https://github.com/trykA123/agents-rules.git
+git clone https://github.com/myelum/agents-rules.git
 cd agents-rules
 
 # 2. Customize your own host quirks (gitignored, never bloats the shared repo)
